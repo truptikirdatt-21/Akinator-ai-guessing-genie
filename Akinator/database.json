@@ -1,0 +1,67 @@
+{
+  "categories": {
+    "Characters": {
+      "questions": {
+        "c1": "Is your character real?",
+        "c2": "Is your character a superhero?",
+        "c3": "Is your character from an anime?",
+        "c4": "Does your character wear a mask?",
+        "c5": "Does your character use magic?",
+        "c6": "Is your character a villain?",
+        "c7": "Is your character from the DC Universe?",
+        "c8": "Does your character have yellow hair?"
+      },
+      "items": [
+        {"name": "Iron Man", "traits": {"c1": 0.0, "c2": 1.0, "c3": 0.0, "c4": 1.0, "c5": 0.0, "c6": 0.0, "c7": 0.0}},
+        {"name": "Goku", "traits": {"c1": 0.0, "c2": 1.0, "c3": 1.0, "c4": 0.0, "c5": 0.0, "c6": 0.0, "c7": 0.0, "c8": 1.0}},
+        {"name": "Albert Einstein", "traits": {"c1": 1.0, "c2": 0.0, "c3": 0.0, "c4": 0.0, "c5": 0.0, "c6": 0.0}},
+        {"name": "Spider-Man", "traits": {"c1": 0.0, "c2": 1.0, "c3": 0.0, "c4": 1.0, "c5": 0.0, "c6": 0.0}},
+        {"name": "Harry Potter", "traits": {"c1": 0.0, "c2": 0.0, "c3": 0.0, "c4": 0.0, "c5": 1.0, "c6": 0.0}},
+        {"name": "The Joker", "traits": {"c1": 0.0, "c2": 0.0, "c3": 0.0, "c4": 0.0, "c5": 0.0, "c6": 1.0, "c7": 1.0}},
+        {"name": "Batman", "traits": {"c1": 0.0, "c2": 1.0, "c3": 0.0, "c4": 1.0, "c5": 0.0, "c6": 0.0, "c7": 1.0}},
+        {"name": "Naruto Uzumaki", "traits": {"c1": 0.0, "c2": 0.0, "c3": 1.0, "c4": 0.0, "c5": 1.0, "c6": 0.0, "c8": 1.0}}
+      ]
+    },
+    "Movies": {
+      "questions": {
+        "m1": "Is it an animated movie?",
+        "m2": "Does it take place in space?",
+        "m3": "Is it a horror movie?",
+        "m4": "Does it involve superheroes?",
+        "m5": "Is it about a sinking ship?",
+        "m6": "Does it involve dreams or the mind?",
+        "m7": "Is the main character a fish?"
+      },
+      "items": [
+        {"name": "Star Wars", "traits": {"m1": 0.0, "m2": 1.0, "m3": 0.0, "m4": 0.0}},
+        {"name": "Toy Story", "traits": {"m1": 1.0, "m2": 0.0, "m3": 0.0, "m4": 0.0}},
+        {"name": "The Conjuring", "traits": {"m1": 0.0, "m2": 0.0, "m3": 1.0}},
+        {"name": "Avengers: Endgame", "traits": {"m1": 0.0, "m2": 1.0, "m3": 0.0, "m4": 1.0}},
+        {"name": "Titanic", "traits": {"m1": 0.0, "m2": 0.0, "m3": 0.0, "m5": 1.0}},
+        {"name": "Inception", "traits": {"m1": 0.0, "m2": 0.0, "m3": 0.0, "m6": 1.0}},
+        {"name": "Finding Nemo", "traits": {"m1": 1.0, "m2": 0.0, "m3": 0.0, "m7": 1.0}}
+      ]
+    },
+    "Fruits": {
+      "questions": {
+        "f1": "Is it red?",
+        "f2": "Do you eat the skin?",
+        "f3": "Does it grow on a tree?",
+        "f4": "Is it a citrus fruit?",
+        "f5": "Is it long and yellow?",
+        "f6": "Does it have a large stone/pit inside?",
+        "f7": "Is it very sour?"
+      },
+      "items": [
+        {"name": "Apple", "traits": {"f1": 1.0, "f2": 1.0, "f3": 1.0}},
+        {"name": "Banana", "traits": {"f1": 0.0, "f2": 0.0, "f3": 1.0, "f5": 1.0}},
+        {"name": "Watermelon", "traits": {"f1": 0.0, "f2": 0.0, "f3": 0.0}},
+        {"name": "Orange", "traits": {"f1": 0.0, "f2": 0.0, "f3": 1.0, "f4": 1.0}},
+        {"name": "Lemon", "traits": {"f1": 0.0, "f2": 0.0, "f3": 1.0, "f4": 1.0, "f7": 1.0}},
+        {"name": "Mango", "traits": {"f1": 0.0, "f2": 0.0, "f3": 1.0, "f6": 1.0}},
+        {"name": "Strawberry", "traits": {"f1": 1.0, "f2": 1.0, "f3": 0.0}},
+        {"name": "Grapes", "traits": {"f1": 0.0, "f2": 1.0, "f3": 0.0}}
+      ]
+    }
+  }
+}

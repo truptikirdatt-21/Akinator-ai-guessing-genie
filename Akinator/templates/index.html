@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Akinator Web Premium</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Bubblegum+Sans&display=swap');
+
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --btn-yes-grad: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --btn-no-grad: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            --btn-idk-grad: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%);
+            --btn-prob-grad: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            --btn-probnot-grad: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+        }
+        
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            margin: 0; 
+            background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1c2754);
+            background-size: 400% 400%;
+            animation: nightSky 15s ease infinite;
+            color: #fff; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            justify-content: flex-start; 
+            overflow-y: auto; 
+            overflow-x: hidden;
+            padding: 40px 0;
+            box-sizing: border-box;
+        }
+        
+        @keyframes nightSky {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        #overlay { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: radial-gradient(circle at center, #1a2a6c, #112240); 
+            z-index: 100; display: flex; align-items: center; justify-content: center; flex-direction: column; 
+        }
+        
+        .title-text {
+            font-family: 'Bubblegum Sans', cursive;
+            font-size: 5em;
+            text-align: center;
+            text-shadow: 0 0 20px #f39c12, 0 0 40px #f39c12;
+            margin: 10px 0;
+            color: #fff;
+            animation: pulseTitle 2s infinite alternate;
+        }
+
+        @keyframes pulseTitle {
+            0% { transform: scale(1); text-shadow: 0 0 20px #f39c12, 0 0 40px #f39c12; }
+            100% { transform: scale(1.05); text-shadow: 0 0 30px #f1c40f, 0 0 60px #f1c40f; }
+        }
+
+        .container { 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+        }
+        
+        .hidden { display: none !important; }
+        
+        /* Premium Speech Bubble */
+        .speech-bubble {
+            background: rgba(255, 255, 255, 0.95);
+            color: #1e293b;
+            border-radius: 25px;
+            padding: 25px 35px;
+            font-size: 1.6em;
+            font-weight: 800;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+            margin-bottom: 40px;
+            text-align: center;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 90%;
+            max-width: 550px;
+            animation: bubblePop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes bubblePop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            margin-left: -20px;
+            border-width: 20px 20px 0;
+            border-style: solid;
+            border-color: rgba(255, 255, 255, 0.95) transparent transparent transparent;
+        }
+
+        .genie-avatar {
+            font-size: 8em;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 25px rgba(243, 156, 18, 0.6));
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(-2deg); }
+            50% { transform: translateY(-20px) rotate(0deg); }
+            75% { transform: translateY(-10px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* Buttons Structure */
+        .btn {
+            padding: 16px 32px; 
+            margin: 10px 0; 
+            border-radius: 50px; 
+            border: none; 
+            cursor: pointer; 
+            font-weight: 800; 
+            font-size: 1.2em;
+            letter-spacing: 1px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+            width: 100%;
+            max-width: 400px;
+            color: white;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-family: 'Outfit', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Glossy shine effect on hover */
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: 0.5s;
+        }
+
+        .btn:hover::after { left: 150%; }
+        .btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+        .btn:active { transform: translateY(1px) scale(0.98); }
+
+        .btn-start { background: linear-gradient(135deg, #f12711 0%, #f5af19 100%); font-size: 1.6em; max-width: 300px; }
+        
+        .btn-cat { 
+            background: var(--glass-bg); 
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border); 
+            font-size: 1.4em; 
+            margin: 12px; 
+            width: 85%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .btn-cat:hover { background: rgba(255, 255, 255, 0.25); border-color: white; }
+
+        .ans-0 { background: var(--btn-yes-grad); } 
+        .ans-1 { background: var(--btn-no-grad); } 
+        .ans-2 { background: var(--btn-idk-grad); color: #111; } 
+        .ans-3 { background: var(--btn-prob-grad); color: #111; } 
+        .ans-4 { background: var(--btn-probnot-grad); } 
+
+        #buttons-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Glassmorphism Result Container */
+        #result-container {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            padding: 30px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            margin-bottom: 25px;
+            animation: slideUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        #result-img { 
+            max-width: 250px; 
+            border-radius: 20px; 
+            margin: 20px 0; 
+            border: 4px solid #fff; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            object-fit: cover;
+        }
+        
+        .step-counter {
+            position: fixed;
+            top: 25px;
+            left: 25px;
+            font-size: 1.3em;
+            font-weight: 800;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Custom UI Tweaks */
+        h2 { font-weight: 800; letter-spacing: 1px; }
+        #result-name { font-size: 2.5em; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+
+        /* SVG Genie Animations */
+        .svg-eyes {
+            transform-origin: 100px 75px;
+            animation: svgBlink 5s infinite;
+        }
+        @keyframes svgBlink {
+            0%, 46%, 49%, 100% { transform: scaleY(1); }
+            47%, 48% { transform: scaleY(0.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <div class="genie-avatar" style="animation:none; font-size: 1em;">
+            <svg viewBox="0 0 200 300" width="100%" height="auto" style="max-width: 250px;" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="genieSkin0" cx="30%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#4fc3f7" />
+                  <stop offset="100%" stop-color="#0277bd" />
+                </radialGradient>
+                <linearGradient id="goldTurban0" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff176" />
+                  <stop offset="50%" stop-color="#fbc02d" />
+                  <stop offset="100%" stop-color="#f57f17" />
+                </linearGradient>
+                <linearGradient id="jewel0" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f48fb1" />
+                  <stop offset="100%" stop-color="#c2185b" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#genieSkin0)" d="M100,200 Q70,230 100,260 T90,290 Q120,270 110,240 T100,200">
+                <animate attributeName="d" values="M100,200 Q70,230 100,260 T90,290 Q120,270 110,240 T100,200; M100,200 Q130,230 100,260 T110,290 Q80,270 90,240 T100,200; M100,200 Q70,230 100,260 T90,290 Q120,270 110,240 T100,200" dur="3s" repeatCount="indefinite" />
+              </path>
+              <path fill="url(#genieSkin0)" d="M55,120 Q100,90 145,120 L130,205 Q100,215 70,205 Z" />
+              <path fill="none" stroke="#01579b" stroke-width="16" stroke-linecap="round" d="M60,130 Q100,165 140,130"/>
+              <path fill="none" stroke="url(#genieSkin0)" stroke-width="12" stroke-linecap="round" d="M60,130 Q100,165 140,130"/>
+              <path fill="none" stroke="#01579b" stroke-width="16" stroke-linecap="round" d="M50,145 Q100,175 150,145"/>
+              <path fill="none" stroke="url(#genieSkin0)" stroke-width="12" stroke-linecap="round" d="M50,145 Q100,175 150,145"/>
+              <ellipse cx="100" cy="80" rx="35" ry="45" fill="url(#genieSkin0)" />
+              <ellipse cx="100" cy="45" rx="38" ry="18" fill="url(#goldTurban0)" />
+              <ellipse cx="100" cy="35" rx="32" ry="16" fill="url(#goldTurban0)" />
+              <ellipse cx="100" cy="27" rx="28" ry="14" fill="url(#goldTurban0)" />
+              <ellipse cx="100" cy="40" rx="8" ry="12" fill="url(#jewel0)" />
+              <path fill="url(#genieSkin0)" d="M65,80 Q50,70 65,95 Z" />
+              <path fill="url(#genieSkin0)" d="M135,80 Q150,70 135,95 Z" />
+              <g class="svg-eyes">
+                <ellipse cx="85" cy="75" rx="9" ry="11" fill="#fff" />
+                <ellipse cx="115" cy="75" rx="9" ry="11" fill="#fff" />
+                <g>
+                  <animateTransform attributeName="transform" type="translate" values="0,0; 2,0; 0,0; -2,0; 0,0" dur="4s" repeatCount="indefinite" />
+                  <circle cx="87" cy="76" r="4.5" fill="#000" />
+                  <circle cx="113" cy="76" r="4.5" fill="#000" />
+                  <circle cx="89" cy="74" r="1.5" fill="#fff" />
+                  <circle cx="115" cy="74" r="1.5" fill="#fff" />
+                </g>
+              </g>
+              <path fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" d="M72,60 Q85,55 94,64" />
+              <path fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" d="M128,60 Q115,55 106,64" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1,1; 1.05, 1.05; 1,1" dur="2s" repeatCount="indefinite" transform-origin="100 105" />
+                <path fill="#01579b" d="M85,100 Q100,120 115,100 Q100,110 85,100 Z" />
+              </g>
+              <path fill="#01579b" d="M98,112 C90,130 95,145 100,150 C105,145 110,130 102,112 Z" />
+              <g fill="#fff176">
+                <animateTransform attributeName="transform" type="rotate" values="0 100 150; 360 100 150" dur="15s" repeatCount="indefinite"/>
+                <circle cx="40" cy="150" r="2"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></circle>
+                <circle cx="160" cy="120" r="3"><animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/></circle>
+                <circle cx="140" cy="240" r="2.5"><animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/></circle>
+                <circle cx="60" cy="260" r="2"><animate attributeName="opacity" values="0.5;1;0.5" dur="1.2s" repeatCount="indefinite"/></circle>
+              </g>
+            </svg>
+        </div>
+        <div class="title-text">Akinator</div>
+        <button class="btn btn-start" onclick="initApp()">AWAKEN GENIE</button>
+    </div>
+
+    <div class="step-counter hidden" id="step-counter">Question: 1</div>
+
+    <div class="container hidden" id="main-content">
+        
+        <div id="setup" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+            <h2 style="font-family: 'Bubblegum Sans', cursive; font-size: 3.5em; text-align: center; margin-bottom: 40px; text-shadow: 0 5px 15px rgba(0,0,0,0.3);">Choose a Category</h2>
+            <button class="btn btn-cat" onclick="startGame('Characters')"><span>👤</span> Characters</button>
+            <button class="btn btn-cat" onclick="startGame('Objects')"><span>🎬</span> Objects</button>
+            <button class="btn btn-cat" onclick="startGame('Animals')"><span>🍎</span> Animals</button>
+        </div>
+
+        <div id="game" class="hidden" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+            <div class="speech-bubble" id="question-bubble">
+                <span id="question-text">Connecting to mystical realms...</span>
+            </div>
+            
+            <div id="genie-idle" class="genie-avatar" style="font-size: 1em;">
+                <svg viewBox="0 0 200 300" width="100%" height="auto" style="max-width: 250px;" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="genieSkin1" cx="30%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#4fc3f7" />
+                      <stop offset="100%" stop-color="#0277bd" />
+                    </radialGradient>
+                    <linearGradient id="goldTurban1" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fff176" />
+                      <stop offset="50%" stop-color="#fbc02d" />
+                      <stop offset="100%" stop-color="#f57f17" />
+                    </linearGradient>
+                    <linearGradient id="jewel1" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#f48fb1" />
+                      <stop offset="100%" stop-color="#c2185b" />
+                    </linearGradient>
+                  </defs>
+                  <path fill="url(#genieSkin1)" d="M100,200 Q70,230 100,260 T90,290 Q120,270 110,240 T100,200">
+                    <animate attributeName="d" values="M100,200 Q70,230 100,260 T90,290 Q120,270 110,240 T100,200; M100,200 Q130,230 100,260 T110,290 Q80,270 90,240 T100,200; M100,200 Q70,230 100,260 T90,290 Q120,270 110,240 T100,200" dur="3s" repeatCount="indefinite" />
+                  </path>
+                  <path fill="url(#genieSkin1)" d="M55,120 Q100,90 145,120 L130,205 Q100,215 70,205 Z" />
+                  <path fill="none" stroke="#01579b" stroke-width="16" stroke-linecap="round" d="M60,130 Q100,165 140,130"/>
+                  <path fill="none" stroke="url(#genieSkin1)" stroke-width="12" stroke-linecap="round" d="M60,130 Q100,165 140,130"/>
+                  <path fill="none" stroke="#01579b" stroke-width="16" stroke-linecap="round" d="M50,145 Q100,175 150,145"/>
+                  <path fill="none" stroke="url(#genieSkin1)" stroke-width="12" stroke-linecap="round" d="M50,145 Q100,175 150,145"/>
+                  <ellipse cx="100" cy="80" rx="35" ry="45" fill="url(#genieSkin1)" />
+                  <ellipse cx="100" cy="45" rx="38" ry="18" fill="url(#goldTurban1)" />
+                  <ellipse cx="100" cy="35" rx="32" ry="16" fill="url(#goldTurban1)" />
+                  <ellipse cx="100" cy="27" rx="28" ry="14" fill="url(#goldTurban1)" />
+                  <ellipse cx="100" cy="40" rx="8" ry="12" fill="url(#jewel1)" />
+                  <path fill="url(#genieSkin1)" d="M65,80 Q50,70 65,95 Z" />
+                  <path fill="url(#genieSkin1)" d="M135,80 Q150,70 135,95 Z" />
+                  <g class="svg-eyes">
+                    <ellipse cx="85" cy="75" rx="9" ry="11" fill="#fff" />
+                    <ellipse cx="115" cy="75" rx="9" ry="11" fill="#fff" />
+                    <g>
+                      <animateTransform attributeName="transform" type="translate" values="0,0; 2,0; 0,0; -2,0; 0,0" dur="4s" repeatCount="indefinite" />
+                      <circle cx="87" cy="76" r="4.5" fill="#000" />
+                      <circle cx="113" cy="76" r="4.5" fill="#000" />
+                      <circle cx="89" cy="74" r="1.5" fill="#fff" />
+                      <circle cx="115" cy="74" r="1.5" fill="#fff" />
+                    </g>
+                  </g>
+                  <path fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" d="M72,60 Q85,55 94,64" />
+                  <path fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" d="M128,60 Q115,55 106,64" />
+                  <g>
+                    <animateTransform attributeName="transform" type="scale" values="1,1; 1.05, 1.05; 1,1" dur="2s" repeatCount="indefinite" transform-origin="100 105" />
+                    <path fill="#01579b" d="M85,100 Q100,120 115,100 Q100,110 85,100 Z" />
+                  </g>
+                  <path fill="#01579b" d="M98,112 C90,130 95,145 100,150 C105,145 110,130 102,112 Z" />
+                  <g fill="#fff176">
+                    <animateTransform attributeName="transform" type="rotate" values="0 100 150; 360 100 150" dur="15s" repeatCount="indefinite"/>
+                    <circle cx="40" cy="150" r="2"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></circle>
+                    <circle cx="160" cy="120" r=\"3\"><animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/></circle>
+                    <circle cx="140" cy="240" r="2.5"><animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/></circle>
+                    <circle cx="60" cy="260" r="2"><animate attributeName="opacity" values="0.5;1;0.5" dur="1.2s" repeatCount="indefinite"/></circle>
+                  </g>
+                </svg>
+            </div>
+
+            <div id="result-container" class="hidden">
+                <h2 style="margin-top:0; color: #f2c94c;">I thought of...</h2>
+                <h1 id="result-name" style="color: #fff; margin: 10px 0;"></h1>
+                <p id="result-desc" style="font-style: italic; color: #e2e8f0; margin: 10px 0; font-size: 1.2em;"></p>
+                <img id="result-img" src="" alt="Guess" onerror="this.style.display='none'">
+            </div>
+
+            <div id="buttons-container">
+                <button class="btn ans-0" onclick="submitAnswer(0)">YES</button>
+                <button class="btn ans-1" onclick="submitAnswer(1)">NO</button>
+                <button class="btn ans-2" onclick="submitAnswer(2)">DON'T KNOW</button>
+                <button class="btn ans-3" onclick="submitAnswer(3)">PROBABLY</button>
+                <button class="btn ans-4" onclick="submitAnswer(4)">PROBABLY NOT</button>
+            </div>
+
+            <div id="restart-btn" class="hidden" style="margin-top: 15px;">
+                <button class="btn btn-start" style="background: linear-gradient(135deg, #2980b9 0%, #2c3e50 100%);" onclick="location.reload()">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="s-bg" src="https://www.soundjay.com/free-music/sounds/dream-raid-01.mp3" loop></audio>
+    <audio id="s-win" src="https://www.soundjay.com/misc/sounds/success-fanfare-trumpets-10.mp3"></audio>
+
+    <script>
+        let sessionId = null;
+        let currentStep = 1;
+
+        function speak(t) { 
+            window.speechSynthesis.cancel(); 
+            const m = new SpeechSynthesisUtterance(t); 
+            window.speechSynthesis.speak(m); 
+        }
+
+        function initApp() { 
+            document.getElementById('overlay').style.display='none'; 
+            document.getElementById('main-content').classList.remove('hidden'); 
+            document.getElementById('s-bg').volume = 0.2;
+            document.getElementById('s-bg').play(); 
+            speak("Welcome."); 
+        }
+
+        async function startGame(category) { 
+            document.getElementById('setup').classList.add('hidden'); 
+            document.getElementById('game').classList.remove('hidden'); 
+            document.getElementById('step-counter').classList.remove('hidden');
+            
+            try {
+                const res = await fetch('/start', {
+                    method: 'POST', 
+                    headers: {'Content-Type': 'application/json'}, 
+                    body: JSON.stringify({category: category})
+                });
+                const data = await res.json();
+                
+                if (data.error) {
+                    alert("Error: " + data.error); location.reload(); return;
+                }
+
+                sessionId = data.session_id;
+                document.getElementById('question-text').innerText = data.question;
+                speak(data.question);
+            } catch (err) {
+                console.error(err); alert("Failed to connect.");
+            }
+        }
+
+        async function submitAnswer(v) {
+            if(!sessionId) return;
+            
+            document.getElementById('question-text').innerText = "Thinking...";
+            let btns = document.getElementById('buttons-container');
+            btns.classList.add('hidden');
+
+            try {
+                const res = await fetch('/ask', {
+                    method: 'POST', 
+                    headers: {'Content-Type': 'application/json'}, 
+                    body: JSON.stringify({session_id: sessionId, answer: v})
+                });
+                const data = await res.json();
+                
+                if (data.error) {
+                    alert("Error: " + data.error); location.reload(); return;
+                }
+
+                if (data.guess) {
+                    document.getElementById('s-win').play(); 
+                    document.getElementById('step-counter').classList.add('hidden');
+                    document.getElementById('question-bubble').classList.add('hidden');
+                    document.getElementById('genie-idle').classList.add('hidden');
+                    
+                    document.getElementById('result-name').innerText = data.guess.name;
+                    document.getElementById('result-desc').innerText = data.guess.description;
+                    
+                    let resultImg = document.getElementById('result-img');
+                    if (data.guess.image) {
+                        resultImg.src = data.guess.image;
+                        resultImg.style.display = 'inline-block';
+                    }
+                    
+                    document.getElementById('result-container').classList.remove('hidden');
+                    document.getElementById('restart-btn').classList.remove('hidden');
+                    speak("It is " + data.guess.name);
+                } else {
+                    currentStep++;
+                    document.getElementById('step-counter').innerText = "Question: " + currentStep;
+                    document.getElementById('question-text').innerText = data.question; 
+                    btns.classList.remove('hidden');
+                    speak(data.question);
+                }
+            } catch (err) {
+                console.error(err); alert("Connection failed.");
+            }
+        }
+    </script>
+</body>
+</html>
